@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { ArrowRight, Sparkles, Users, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Sparkles, Users, X, ExternalLink, Truck, LayoutDashboard, GlassWater, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const StatusDot = ({ label, color = '#16a34a', dot = '#22c55e' }: { label: string; color?: string; dot?: string }) => (
   <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 600, color }}>
@@ -10,7 +10,66 @@ const StatusDot = ({ label, color = '#16a34a', dot = '#22c55e' }: { label: strin
   </span>
 )
 
+type LightboxState = { images: string[]; index: number; title: string }
+
 const projects = [
+  {
+    id: 'barbivo',
+    title: 'Barbivo Food',
+    badge: 'Delivery · Producción',
+    status: { label: 'En producción en Chancay', color: '#065f46', dot: '#22c55e' },
+    description: 'Plataforma de delivery de comida a domicilio con panel de operaciones, en producción en Chancay. Dirigí al equipo de practicantes en el desarrollo visual de la web y el panel.',
+    bullets: [
+      'Dirección de un equipo de practicantes en el desarrollo visual de la web y el panel de operaciones',
+      'Plataforma lanzada y funcionando con usuarios reales en Chancay',
+      'Interfaz construida con React, Next.js y TypeScript',
+    ],
+    tech: ['React', 'Next.js', 'TypeScript'],
+    color: '#be123c', bg: '#fff1f2',
+    image: '/projects/barbivo.jpg',
+    imagePos: '78% center',
+    icon: Truck,
+    link: 'https://barbivoperu.com/',
+    panelExtra: null,
+  },
+  {
+    id: 'atlas',
+    title: 'ERP "Atlas"',
+    badge: 'ERP · Empresarial',
+    status: { label: 'En desarrollo', color: '#1d4ed8', dot: '#3b82f6' },
+    description: 'ERP web para una empresa distribuidora, desarrollado en un equipo de 3.',
+    bullets: [
+      'Módulos de facturación con exportación a PDF/PNG, clientes, vendedores y geolocalización de rutas',
+      'Autenticación con 2FA y contrato de la API REST definido junto al equipo backend',
+      'Formularios y tablas con TanStack Query, React Hook Form y Zod',
+    ],
+    tech: ['React', 'Next.js', 'TypeScript', 'TanStack Query', 'Zod', 'Leaflet'],
+    color: '#1e40af', bg: '#eff6ff',
+    image: '/projects/atlas.png',
+    imagePos: '25% center',
+    icon: LayoutDashboard,
+    panelExtra: null,
+  },
+  {
+    id: 'rset',
+    title: 'R-set',
+    badge: 'Landing · Marca',
+    status: { label: 'En línea en Vercel', color: '#1d4ed8', dot: '#3b82f6' },
+    description: 'Web de la bebida funcional R-set (hierba luisa, valeriana y manzanilla), pensada para abrirse al escanear un QR en la botella. Incluye una encuesta conectada a un backend en Express.',
+    bullets: [
+      'Landing de marca con paleta propia y tipografías Cormorant Garamond y Roboto Condensed',
+      'Encuesta funcional conectada a un backend en Express',
+      'Enlaces a Instagram y a la playlist de Spotify de la marca',
+    ],
+    tech: ['React', 'Node.js', 'Express', 'Vercel'],
+    color: '#6d28d9', bg: '#f5f3ff',
+    image: '/projects/rset-1.jpg',
+    imagePos: '72% center',
+    gallery: ['/projects/rset-1.jpg', '/projects/rset-2.jpg', '/projects/rset-3.jpg'],
+    icon: GlassWater,
+    link: 'https://rset-front.vercel.app',
+    panelExtra: null,
+  },
   {
     id: 'alta-taza',
     title: 'Alta Taza',
@@ -41,6 +100,7 @@ const projects = [
     tech: ['React', 'TypeScript', 'Node.js', 'Vercel'],
     color: '#1e40af', bg: '#eff3ff',
     image: '/projects/hebras.png',
+    link: 'https://hebras-psi.vercel.app',
     panelExtra: null,
   },
   {
@@ -57,6 +117,7 @@ const projects = [
     tech: ['React', 'Node.js', 'Express', 'Azure OpenAI', 'GPT-4.1 mini', 'REST API', 'GSAP', 'GitHub'],
     color: '#c2410c', bg: '#fff7ed',
     image: '/projects/sportzone.png',
+    link: 'https://sport-store-git-main-hebras-projects.vercel.app/',
     accentTop: true,
     panelExtra: (
       <div style={{
@@ -96,8 +157,31 @@ const projects = [
   },
 ]
 
+const navBtn: React.CSSProperties = {
+  position: 'absolute', top: '50%', transform: 'translateY(-50%)',
+  background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)',
+  borderRadius: '50%', width: '44px', height: '44px',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  cursor: 'pointer', color: '#fff',
+}
+
 export default function Projects() {
-  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null)
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null)
+
+  // Teclado: Esc cierra, flechas cambian de imagen
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null)
+      if (e.key === 'ArrowRight') setLightbox(l => l && { ...l, index: (l.index + 1) % l.images.length })
+      if (e.key === 'ArrowLeft') setLightbox(l => l && { ...l, index: (l.index - 1 + l.images.length) % l.images.length })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
+
+  const go = (d: number) =>
+    setLightbox(l => l && { ...l, index: (l.index + d + l.images.length) % l.images.length })
 
   return (
     <section id="projects" style={{ padding: '100px 0', background: '#fff', borderTop: '1px solid #e8eaed' }}>
@@ -113,6 +197,7 @@ export default function Projects() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {projects.map((p, i) => {
             const isEven = i % 2 === 0
+            const Icon = p.icon
 
             return (
               <div
@@ -137,7 +222,7 @@ export default function Projects() {
 
                 {/* Visual panel */}
                 <div
-                  onClick={() => p.image && setLightbox({ src: p.image, title: p.title })}
+                  onClick={() => p.image && setLightbox({ images: p.gallery ?? [p.image], index: 0, title: p.title })}
                   style={{
                     order: isEven ? 1 : 2,
                     position: 'relative',
@@ -160,6 +245,13 @@ export default function Projects() {
                     if (hint) hint.style.opacity = '0'
                   }}
                 >
+                  {/* Ícono de respaldo: se ve si no hay imagen o si falla al cargar */}
+                  {Icon && (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Icon size={72} color={p.color} strokeWidth={1.25} />
+                    </div>
+                  )}
+
                   {p.image && (
                     <img
                       className="proj-img"
@@ -168,7 +260,7 @@ export default function Projects() {
                       style={{
                         position: 'absolute', inset: 0,
                         width: '100%', height: '100%',
-                        objectFit: 'cover', objectPosition: 'top center',
+                        objectFit: 'cover', objectPosition: p.imagePos ?? 'top center',
                         transition: 'transform 0.4s ease',
                       }}
                       onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
@@ -197,7 +289,7 @@ export default function Projects() {
                       }}
                     >
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                      Ver completo
+                      {p.gallery ? `Ver ${p.gallery.length} capturas` : 'Ver completo'}
                     </div>
                   )}
 
@@ -256,6 +348,17 @@ export default function Projects() {
                       <span key={t} className="tag">{t}</span>
                     ))}
                   </div>
+
+                  {p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '18px', fontSize: '13px', fontWeight: 600, color: '#2563eb', textDecoration: 'none' }}
+                    >
+                      Ver proyecto <ExternalLink size={13} />
+                    </a>
+                  )}
                 </div>
               </div>
             )
@@ -277,6 +380,7 @@ export default function Projects() {
         >
           <button
             onClick={() => setLightbox(null)}
+            aria-label="Cerrar"
             style={{
               position: 'absolute', top: '20px', right: '20px',
               background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)',
@@ -288,9 +392,20 @@ export default function Projects() {
             <X size={18} />
           </button>
 
+          {lightbox.images.length > 1 && (
+            <>
+              <button onClick={e => { e.stopPropagation(); go(-1) }} aria-label="Anterior" style={{ ...navBtn, left: '20px' }}>
+                <ChevronLeft size={22} />
+              </button>
+              <button onClick={e => { e.stopPropagation(); go(1) }} aria-label="Siguiente" style={{ ...navBtn, right: '20px' }}>
+                <ChevronRight size={22} />
+              </button>
+            </>
+          )}
+
           <div onClick={e => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '88vh', position: 'relative' }}>
             <img
-              src={lightbox.src}
+              src={lightbox.images[lightbox.index]}
               alt={lightbox.title}
               style={{
                 maxWidth: '100%', maxHeight: '85vh',
@@ -304,6 +419,7 @@ export default function Projects() {
               fontSize: '13px', marginTop: '12px', fontWeight: 500,
             }}>
               {lightbox.title}
+              {lightbox.images.length > 1 && ` · ${lightbox.index + 1} / ${lightbox.images.length}`}
             </p>
           </div>
         </div>

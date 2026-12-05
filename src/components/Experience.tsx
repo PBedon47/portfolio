@@ -3,6 +3,37 @@
 import { ArrowRight } from 'lucide-react'
 
 const experiences = [
+    {
+    company: 'Empresoft Perú S.A.C.',
+    role: 'Gerente TI',
+    period: 'Ago 2026 — Actualidad',
+    type: 'Empresa',
+    modality: 'Remota',
+    color: '#0f766e',
+    description: 'Lideré un equipo de 8 o más practicantes de frontend y dirigí la capa visual de plataformas web y sistemas ERP para clientes de la empresa.',
+    bullets: [
+      'Participé en la selección de practicantes y los guié con ideas, apoyo técnico y revisión de código',
+      'Dirigí el desarrollo visual de Barbivo Food, plataforma de delivery en producción en Chancay',
+      'Implementé diseños temáticos de campaña (Halloween y Navidad), con 3 versiones de cada uno',
+      'Revisé el trabajo de backend para asegurar su integración con la interfaz',
+    ],
+    tags: ['React', 'Next.js', 'TypeScript', 'Liderazgo de equipos', 'Revisión de código'],
+  },
+  {
+    company: 'Empresoft Perú S.A.C.',
+    role: 'Frontend Developer',
+    period: 'Jun 2026 — Ago 2026',
+    type: 'Empresa',
+    modality: 'Remota',
+    color: '#2563eb',
+    description: 'Desarrollé el frontend del ERP "Atlas" para una empresa distribuidora, en un equipo de 3.',
+    bullets: [
+      'Módulos de facturación con exportación a PDF/PNG, clientes, vendedores y geolocalización de rutas',
+      'Autenticación con 2FA y contrato de la API REST definido junto al equipo backend',
+      'Formularios y tablas con TanStack Query, React Hook Form y Zod',
+    ],
+    tags: ['React', 'Next.js', 'TypeScript', 'TanStack Query', 'Zod', 'Leaflet'],
+  },
   {
     company: 'Empresoft Perú S.A.C.',
     role: 'Practicante — Frontend Developer',

@@ -56,6 +56,14 @@ const categories = [
       { name: 'LangChain', level: 55, icon: 'https://avatars.githubusercontent.com/u/126733545?s=200&v=4' },
     ],
   },
+  {
+    label: 'Liderazgo', color: '#0f766e', bg: '#f0fdfa',
+    chips: ['Liderazgo de equipos', 'Revisión de código', 'Mentoría'],
+  },
+  {
+    label: 'Herramientas', color: '#475569', bg: '#f8fafc',
+    chips: ['Git', 'GitHub', 'VS Code', 'Figma', 'Google Colab', 'Android Studio', 'Tinkercad', 'Scrum', 'Kanban'],
+  },
 ]
 
 const SkillIcon = ({ name, icon }: { name: string; icon: string | null }) => {
@@ -115,22 +123,30 @@ export default function Skills() {
                 </span>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {cat.skills.map(skill => (
-                  <div key={skill.name}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <SkillIcon name={skill.name} icon={skill.icon} />
-                        <span style={{ fontSize: '14px', color: '#0d1117', fontWeight: 500 }}>{skill.name}</span>
+              {cat.skills && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {cat.skills.map(skill => (
+                    <div key={skill.name}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          <SkillIcon name={skill.name} icon={skill.icon} />
+                          <span style={{ fontSize: '14px', color: '#0d1117', fontWeight: 500 }}>{skill.name}</span>
+                        </div>
+                        <span style={{ fontSize: '12px', color: '#9aa3b0', fontWeight: 600, minWidth: '32px', textAlign: 'right' }}>{skill.level}%</span>
                       </div>
-                      <span style={{ fontSize: '12px', color: '#9aa3b0', fontWeight: 600, minWidth: '32px', textAlign: 'right' }}>{skill.level}%</span>
+                      <div style={{ height: '5px', background: '#f1f3f6', borderRadius: '5px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${skill.level}%`, background: `linear-gradient(90deg, ${cat.color}88, ${cat.color})`, borderRadius: '5px' }} />
+                      </div>
                     </div>
-                    <div style={{ height: '5px', background: '#f1f3f6', borderRadius: '5px', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${skill.level}%`, background: `linear-gradient(90deg, ${cat.color}88, ${cat.color})`, borderRadius: '5px' }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
+
+              {cat.chips && (
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {cat.chips.map(c => <span key={c} className="tag">{c}</span>)}
+                </div>
+              )}
 
             </div>
           ))}

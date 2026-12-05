@@ -1,16 +1,17 @@
 'use client'
 
-import { GraduationCap, Rocket, Bot } from 'lucide-react'
+import { GraduationCap, Rocket, Bot, Users } from 'lucide-react'
 
 const stats = [
-  { value: '3+', label: 'Proyectos destacados' },
-  { value: '2', label: 'Empresas de prácticas' },
-  { value: '10+', label: 'Tecnologías utilizadas' },
-  { value: '1', label: 'Asistente IA implementado' },
+  { value: '7', label: 'Proyectos destacados' },
+  { value: '8+', label: 'Practicantes liderados' },
+  { value: '2', label: 'Empresas' },
+  { value: '1', label: 'Plataforma de delivery en producción' },
 ]
 
 const tags = [
   { icon: GraduationCap, label: 'Ing. Software con IA' },
+  { icon: Users, label: 'Liderazgo de equipos' },
   { icon: Rocket, label: 'Proyectos en producción' },
   { icon: Bot, label: 'IA + Frontend' },
 ]
@@ -27,12 +28,12 @@ export default function About() {
               Construyo interfaces<br />que <span style={{ color: '#2563eb' }}>importan.</span>
             </h2>
             <p style={{ color: '#5a6272', lineHeight: 1.8, marginBottom: '16px', fontSize: '15px' }}>
-              Egresado de la carrera técnica de Ingeniería de Software con IA, con experiencia práctica en desarrollo
-              frontend utilizando React, Next.js, TypeScript y Vite.
+              Frontend Developer y Gerente TI en Empresoft Perú. Egresado de Ingeniería de Software con IA (SENATI)
+              y estudiante de Ingeniería de Software en la UTP, con experiencia en React, Next.js y TypeScript.
             </p>
             <p style={{ color: '#5a6272', lineHeight: 1.8, marginBottom: '32px', fontSize: '15px' }}>
-              He participado en proyectos empresariales relacionados con sistemas de gestión,
-              automatización de procesos y asistentes virtuales implementados en entornos reales.
+              Lideré un equipo de 8 o más practicantes de frontend y dirigí el desarrollo visual de plataformas web
+              y ERPs, entre ellas Barbivo Food, una plataforma de delivery que hoy funciona en producción en Chancay.
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               {tags.map(({ icon: Icon, label }) => (
